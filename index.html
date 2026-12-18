@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR.BATO | Gym Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">B</div><div><div class="brand-name">MR.BATO</div><div class="brand-sub">FITNESS TRACKER</div></div></div>
+ <div class="nav-label">MENU</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span>🏠</span>ホーム</button>
+  <button data-page="training"><span>💪</span>トレーニング</button>
+  <button data-page="progress"><span>📊</span>進捗状況</button>
+  <button data-page="weekly"><span>📅</span>週間記録</button>
+  <button data-page="goals"><span>🎯</span>目標設定</button>
+  <button data-page="profile"><span>👤</span>プロフィール</button>
+ </nav>
+ <div class="sidebar-bottom">MR.BATO FITNESS TRACKER<br>TRAIN HARD. STAY STRONG.</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+ <div>
+  <div class="eyebrow">YOUR FITNESS JOURNEY</div>
+  <h1 id="pageTitle">ホーム</h1>
+ </div>
+ <div class="date" id="todayDate"></div>
+</header>
+
+<section class="page active" id="home">
+ <div class="welcome">
+  <div>
+   <div class="eyebrow">WELCOME BACK</div>
+   <h2>wUssAp bro!!! 今日も一日頑張れ！！！ </h2>
+   <p>毎日のトレーニングを記録して、成長を確認しましょう。</p>
+  </div>
+  <div class="welcome-mark">⚡</div>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">今日の消費カロリー</div><div class="stat-value" id="homeKcal">0 <em>kcal</em></div><div class="stat-note">今日の合計</div></div>
+  <div class="card"><div class="stat-label">今日の運動時間</div><div class="stat-value" id="homeMinutes">0 <em>分</em></div><div class="stat-note">積み重ねが大切</div></div>
+  <div class="card"><div class="stat-label">今日のトレーニング</div><div class="stat-value" id="homeCount">0 <em>回</em></div><div class="stat-note">記録した回数</div></div>
+  <div class="card"><div class="stat-label">目標達成率</div><div class="stat-value" id="homeRate">0<em>%</em></div><div class="stat-note">1日のカロリー目標</div></div>
+ </div>
+ <div class="two-col">
+  <div class="card">
+   <div class="section-head"><h3>今日の目標</h3><span class="pill" id="homeGoalLabel">0 / 500 kcal</span></div>
+   <div class="progress-track"><div class="progress-fill" id="homeGoalBar"></div></div>
+   <p class="muted" id="homeGoalText">目標まであと 500 kcal</p>
+   <button class="btn secondary" onclick="showPage('goals')">目標を確認する →</button>
+  </div>
+  <div class="card">
+   <div class="section-head"><h3>最近の記録</h3><button class="btn secondary" onclick="showPage('training')">＋ 記録する</button></div>
+   <div id="homeRecent" class="muted">まだ記録がありません。</div>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="training">
+ <div class="section-head"><h3>トレーニングを記録</h3><span class="pill">WORKOUT LOG</span></div>
+ <div class="card">
+  <form id="workoutForm">
+   <div class="form-grid">
+    <div class="field"><label>運動メニュー</label><select id="exercise"><option value="ランニング|9.8">ランニング</option><option value="ウォーキング|3.5">ウォーキング</option><option value="サイクリング|7.5">サイクリング</option><option value="筋力トレーニング|6">筋力トレーニング</option><option value="スクワット|5">スクワット</option><option value="ストレッチ|2.5">ストレッチ</option><option value="水泳|8">水泳</option><option value="バスケットボール|8">バスケットボール</option><option value="ヨガ|3">ヨガ</option></select></div>
+    <div class="field"><label>日付</label><input type="date" id="workoutDate" required></div>
+    <div class="field"><label>運動時間（分）</label><input type="number" id="minutes" min="1" max="600" value="30" required></div>
+    <div class="field"><label>体重（kg）</label><input type="number" id="weightInput" min="20" max="300" step="0.1" placeholder="例：65" required></div>
+   </div>
+   <div class="form-actions"><button class="btn" type="submit">＋ 記録を追加する</button><button class="btn secondary" type="reset">入力をリセット</button></div>
+   <p class="muted">※ 消費カロリーは運動強度（METs）・時間・体重から計算した目安です。</p>
+  </form>
+ </div>
+ <div class="section-head"><h3>トレーニング履歴</h3><span class="muted" id="recordCount">0件</span></div>
+ <div class="card table-wrap">
+  <table><thead><tr><th>日付</th><th>メニュー</th><th>時間</th><th>体重</th><th>消費 kcal</th><th>操作</th></tr></thead><tbody id="workoutRows"></tbody></table>
+  <div id="workoutEmpty" class="empty">まだ記録がありません。最初のトレーニングを追加しましょう。</div>
+ </div>
+</section>
+
+<section class="page" id="progress">
+ <div class="grid">
+  <div class="card"><div class="stat-label">累計消費カロリー</div><div class="stat-value" id="totalKcal">0 <em>kcal</em></div></div>
+  <div class="card"><div class="stat-label">累計運動時間</div><div class="stat-value" id="totalMinutes">0 <em>分</em></div></div>
+  <div class="card"><div class="stat-label">記録した日数</div><div class="stat-value" id="activeDays">0 <em>日</em></div></div>
+  <div class="card"><div class="stat-label">平均運動時間</div><div class="stat-value" id="averageMinutes">0 <em>分</em></div></div>
+ </div>
+ <div class="card"><div class="section-head"><h3>週間カロリー推移</h3><span class="muted">過去7日間</span></div><div class="chart" id="progressChart"></div></div>
+ <div class="section-head"><h3>体重の記録</h3><span class="muted">トレーニング記録から自動更新</span></div>
+ <div class="card"><div id="weightHistory" class="muted">体重データがありません。</div></div>
+</section>
+
+<section class="page" id="weekly">
+ <div class="welcome"><div><div class="eyebrow">WEEKLY REPORT</div><h2>今週のトレーニング</h2><p>7日間の運動量をチェックしましょう。</p></div><div class="welcome-mark">📅</div></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">今週の消費カロリー</div><div class="stat-value" id="weekKcal">0 <em>kcal</em></div></div>
+  <div class="card"><div class="stat-label">今週の運動時間</div><div class="stat-value" id="weekMinutes">0 <em>分</em></div></div>
+  <div class="card"><div class="stat-label">今週の記録回数</div><div class="stat-value" id="weekCount">0 <em>回</em></div></div>
+  <div class="card"><div class="stat-label">運動した日</div><div class="stat-value" id="weekDays">0 <em>/ 7日</em></div></div>
+ </div>
+ <div class="card"><div class="section-head"><h3>曜日別の記録</h3><span class="muted">月曜日〜日曜日</span></div><div class="chart" id="weeklyChart"></div></div>
+ <div class="section-head"><h3>今週の詳細</h3></div>
+ <div class="card table-wrap"><table><thead><tr><th>日付</th><th>メニュー</th><th>時間</th><th>消費 kcal</th></tr></thead><tbody id="weeklyRows"></tbody></table><div id="weeklyEmpty" class="empty">今週の記録はまだありません。</div></div>
+</section>
+
+<section class="page" id="goals">
+ <div class="welcome"><div><div class="eyebrow">SET YOUR TARGET</div><h2>目標を決めて、継続しよう。</h2><p>自分に合った目標を設定できます。</p></div><div class="welcome-mark">🎯</div></div>
+ <div class="two-col">
+  <div class="card">
+   <h3>目標設定</h3>
+   <form id="goalForm">
+    <div class="field" style="margin:18px 0"><label>1日の消費カロリー目標（kcal）</label><input type="number" id="goalKcal" min="50" max="10000" required></div>
+    <div class="field" style="margin-bottom:18px"><label>1週間の運動時間目標（分）</label><input type="number" id="goalMinutes" min="10" max="10000" required></div>
+    <button class="btn">目標を保存する</button>
+   </form>
+  </div>
+  <div class="card">
+   <h3>現在の目標達成状況</h3>
+   <div class="section-head"><span class="muted">今日のカロリー目標</span><strong class="goal-number" id="goalTodayPct">0%</strong></div>
+   <div class="progress-track"><div class="progress-fill" id="goalTodayBar"></div></div>
+   <p class="muted" id="goalTodayText">0 / 500 kcal</p>
+   <div class="section-head"><span class="muted">今週の運動時間目標</span><strong class="goal-number" id="goalWeekPct">0%</strong></div>
+   <div class="progress-track"><div class="progress-fill" id="goalWeekBar"></div></div>
+   <p class="muted" id="goalWeekText">0 / 150 分</p>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <div class="two-col">
+  <div class="card">
+   <div class="profile-avatar">B</div>
+   <span class="pill">MR.BATO MEMBER</span>
+   <h2 id="profileNameDisplay">MR.BATO</h2>
+   <p class="muted">プロフィール情報を登録して、自分のトレーニングを管理しましょう。</p>
+   <form id="profileForm">
+    <div class="field" style="margin:15px 0"><label>名前</label><input id="profileName" placeholder="名前を入力"></div>
+    <div class="form-grid">
+     <div class="field"><label>年齢</label><input id="profileAge" type="number" min="10" max="100" placeholder="例：22"></div>
+     <div class="field"><label>身長（cm）</label><input id="profileHeight" type="number" min="100" max="230" placeholder="例：170"></div>
+    </div>
+    <div class="field" style="margin:15px 0"><label>現在の体重（kg）</label><input id="profileWeight" type="number" min="20" max="300" step="0.1" placeholder="例：65"></div>
+    <button class="btn">プロフィールを保存</button>
+   </form>
+  </div>
+  <div class="card">
+   <h3>アプリデータ</h3>
+   <p class="muted">記録したトレーニングや目標は、このブラウザに保存されます。</p>
+   <div class="section-head"><span class="muted">トレーニング記録</span><strong id="profileRecords">0件</strong></div>
+   <div class="section-head"><span class="muted">登録プロフィール</span><strong id="profileStatus">未登録</strong></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+   <button class="btn secondary" onclick="exportData()">データをバックアップ（JSON）</button>
+   <p class="muted" style="margin-top:15px">※ ブラウザのデータを削除すると記録も消える場合があります。定期的にバックアップしてください。</p>
+   <button class="btn danger" onclick="clearAllData()">すべての記録を削除</button>
+  </div>
+ </div>
+</section>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let records=JSON.parse(localStorage.getItem('mrBatoRecords')||'[]');
+let goals=JSON.parse(localStorage.getItem('mrBatoGoals')||'{"kcal":500,"minutes":150}');
+let profile=JSON.parse(localStorage.getItem('mrBatoProfile')||'{}');
+const titles={home:'ホーム',training:'トレーニング',progress:'進捗状況',weekly:'週間記録',goals:'目標設定',profile:'プロフィール'};
+function save(){localStorage.setItem('mrBatoRecords',JSON.stringify(records));localStorage.setItem('mrBatoGoals',JSON.stringify(goals));localStorage.setItem('mrBatoProfile',JSON.stringify(profile))}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=titles[name];render();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function sum(list,key){return list.reduce((a,r)=>a+(Number(r[key])||0),0)}
+function dayOffset(n){const d=new Date();d.setDate(d.getDate()+n);return todayFrom(d)}
+function todayFrom(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function last7(){return Array.from({length:7},(_,i)=>dayOffset(i-6))}
+function dayRecords(date){return records.filter(r=>r.date===date)}
+function weekRecords(){const dates=last7();return records.filter(r=>dates.includes(r.date))}
+function kcalToday(){return sum(dayRecords(today()),'kcal')}
+function weekMinutes(){return sum(weekRecords(),'minutes')}
+function chart(el,dates){const vals=dates.map(d=>sum(dayRecords(d),'kcal'));const max=Math.max(...vals,1);$(el).innerHTML=dates.map((d,i)=>{const day=new Date(d+'T12:00:00').toLocaleDateString('ja-JP',{weekday:'short'});return `<div class="bar-col"><div class="bar-num">${vals[i]?Math.round(vals[i]):''}</div><div class="bar" style="height:${Math.max(vals[i]/max*115,3)}px"></div><div class="bar-day">${day}</div></div>`}).join('')}
+function renderHome(){const t=dayRecords(today()),k=kcalToday(),m=sum(t,'minutes'),rate=Math.min(100,Math.round(k/goals.kcal*100));$('homeKcal').innerHTML=`${Math.round(k)} <em>kcal</em>`;$('homeMinutes').innerHTML=`${m} <em>分</em>`;$('homeCount').innerHTML=`${t.length} <em>回</em>`;$('homeRate').innerHTML=`${rate}<em>%</em>`;$('homeGoalLabel').textContent=`${Math.round(k)} / ${goals.kcal} kcal`;$('homeGoalBar').style.width=rate+'%';$('homeGoalText').textContent=k>=goals.kcal?'今日の目標を達成しました！':`目標まであと ${Math.max(0,Math.ceil(goals.kcal-k))} kcal`;$('homeRecent').innerHTML=records.slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id)).slice(0,4).map(r=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong style="color:var(--white)">${r.exercise}</strong><div class="muted">${r.date} ・ ${r.minutes}分 ・ ${Math.round(r.kcal)} kcal</div></div>`).join('')||'まだ記録がありません。'}
+function renderTraining(){const sorted=records.slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));$('recordCount').textContent=records.length+'件';$('workoutRows').innerHTML=sorted.map(r=>`<tr><td>${r.date}</td><td>${r.exercise}</td><td>${r.minutes} 分</td><td>${r.weight} kg</td><td><strong>${Math.round(r.kcal)}</strong></td><td><button class="btn danger" style="padding:6px 9px" onclick="deleteRecord('${r.id}')">削除</button></td></tr>`).join('');$('workoutEmpty').style.display=records.length?'none':'block'}
+function renderProgress(){const total=sum(records,'kcal'),mins=sum(records,'minutes'),days=new Set(records.map(r=>r.date)).size;$('totalKcal').innerHTML=`${Math.round(total)} <em>kcal</em>`;$('totalMinutes').innerHTML=`${mins} <em>分</em>`;$('activeDays').innerHTML=`${days} <em>日</em>`;$('averageMinutes').innerHTML=`${days?Math.round(mins/days):0} <em>分</em>`;chart('progressChart',last7());const weights=records.slice().sort((a,b)=>a.date.localeCompare(b.date));$('weightHistory').innerHTML=weights.length?weights.slice(-10).map(r=>`<div style="display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid var(--line)"><span>${r.date} ・ ${r.exercise}</span><strong style="color:var(--lime)">${r.weight} kg</strong></div>`).join(''):'体重データがありません。'}
+function renderWeekly(){const w=weekRecords(),dates=last7();$('weekKcal').innerHTML=`${Math.round(sum(w,'kcal'))} <em>kcal</em>`;$('weekMinutes').innerHTML=`${sum(w,'minutes')} <em>分</em>`;$('weekCount').innerHTML=`${w.length} <em>回</em>`;$('weekDays').innerHTML=`${new Set(w.map(r=>r.date)).size} <em>/ 7日</em>`;chart('weeklyChart',dates);const sorted=w.slice().sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));$('weeklyRows').innerHTML=sorted.map(r=>`<tr><td>${r.date}</td><td>${r.exercise}</td><td>${r.minutes} 分</td><td><strong>${Math.round(r.kcal)}</strong></td></tr>`).join('');$('weeklyEmpty').style.display=w.length?'none':'block'}
+function renderGoals(){const k=kcalToday(),m=weekMinutes(),p=Math.min(100,Math.round(k/goals.kcal*100)),q=Math.min(100,Math.round(m/goals.minutes*100));$('goalKcal').value=goals.kcal;$('goalMinutes').value=goals.minutes;$('goalTodayPct').textContent=p+'%';$('goalTodayBar').style.width=p+'%';$('goalTodayText').textContent=`${Math.round(k)} / ${goals.kcal} kcal`;$('goalWeekPct').textContent=q+'%';$('goalWeekBar').style.width=q+'%';$('goalWeekText').textContent=`${m} / ${goals.minutes} 分`}
+function renderProfile(){$('profileName').value=profile.name||'';$('profileAge').value=profile.age||'';$('profileHeight').value=profile.height||'';$('profileWeight').value=profile.weight||'';$('profileNameDisplay').textContent=profile.name||'MR.BATO';$('profileRecords').textContent=records.length+'件';$('profileStatus').textContent=profile.name?'登録済み':'未登録'}
+function render(){renderHome();renderTraining();renderProgress();renderWeekly();renderGoals();renderProfile()}
+$('workoutDate').value=today();
+$('workoutForm').addEventListener('submit',e=>{e.preventDefault();const [exercise,met]=$('exercise').value.split('|'),minutes=Number($('minutes').value),weight=Number($('weightInput').value);if(!minutes||!weight)return;const kcal=Number(met)*3.5*weight/200*minutes;records.push({id:String(Date.now()),date:$('workoutDate').value,exercise,minutes,weight,kcal});save();render();$('workoutForm').reset();$('workoutDate').value=today();toast('トレーニングを保存しました！')});
+function deleteRecord(id){if(!confirm('この記録を削除しますか？'))return;records=records.filter(r=>r.id!==id);save();render();toast('記録を削除しました')}
+$('goalForm').addEventListener('submit',e=>{e.preventDefault();goals={kcal:Number($('goalKcal').value),minutes:Number($('goalMinutes').value)};save();render();toast('目標を保存しました！')});
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();profile={name:$('profileName').value.trim(),age:$('profileAge').value,height:$('profileHeight').value,weight:$('profileWeight').value};save();render();toast('プロフィールを保存しました！')});
+function exportData(){const data={records,goals,profile};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mr-bato-gymtracker-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを作成しました')}
+function clearAllData(){if(!confirm('プロフィール・目標・トレーニング記録をすべて削除します。よろしいですか？'))return;records=[];goals={kcal:500,minutes:150};profile={};save();render();toast('すべてのデータを削除しました')}
+$('todayDate').textContent=new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+render();
+</script>
+</body>
+</html>
